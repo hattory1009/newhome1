@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новоселье · Тосты</title>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f0ebe5;
+            color: #2c3e4f;
+            line-height: 1.5;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        /* ТЁМНАЯ ТЕМА */
+        body.dark-theme {
+            background: #1a1e24;
+            color: #e5e9f0;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: #ffffff;
+            border: 2px solid #2c3e4f;
+            color: #2c3e4f;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        body.dark-theme .theme-toggle {
+            background: #2e3a47;
+            border-color: #e5e9f0;
+            color: #e5e9f0;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* НОВЫЙ ДИЗАЙН — КАРТОЧКИ-КОНВЕРТЫ */
+        .card {
+            background: #ffffff;
+            border-radius: 40px 20px 40px 20px;
+            padding: 50px;
+            margin-bottom: 30px;
+            box-shadow: 15px 15px 0 #d4af37, 0 10px 30px rgba(0,0,0,0.1);
+            border: 2px solid #2c3e4f;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        body.dark-theme .card {
+            background: #2a323d;
+            box-shadow: 15px 15px 0 #b8860b, 0 10px 30px rgba(0,0,0,0.3);
+            border-color: #b8860b;
+        }
+
+        .card:hover {
+            transform: translate(-5px, -5px);
+            box-shadow: 20px 20px 0 #b8860b;
+        }
+
+        /* УГЛОВОЙ ДЕКОР */
+        .corner {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            width: 50px;
+            height: 50px;
+            background: #d4af37;
+            border-radius: 0 40px 0 40px;
+            border: 2px solid #2c3e4f;
+        }
+
+        body.dark-theme .corner {
+            background: #b8860b;
+        }
+
+        /* ШАПКА */
+        .hero {
+            text-align: center;
+        }
+
+        .title {
+            font-family: 'Unbounded', cursive;
+            font-size: 5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            color: #2c3e4f;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        body.dark-theme .title {
+            color: #e5e9f0;
+        }
+
+        .title span {
+            color: #d4af37;
+        }
+
+        body.dark-theme .title span {
+            color: #b8860b;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            font-weight: 300;
+            letter-spacing: 6px;
+            color: #7f8c8d;
+            text-transform: uppercase;
+        }
+
+        /* ДАТА И ВРЕМЯ */
+        .date-section {
+            text-align: center;
+            font-family: 'Unbounded', cursive;
+            border: 3px dashed #d4af37;
+            padding: 30px;
+            border-radius: 30px;
+            margin: 40px 0;
+        }
+
+        .date {
+            font-size: 4rem;
+            font-weight: 700;
+            color: #2c3e4f;
+        }
+
+        body.dark-theme .date {
+            color: #e5e9f0;
+        }
+
+        .time {
+            font-size: 2rem;
+            color: #d4af37;
+        }
+
+        /* АДРЕС (РЫБА) */
+        .address-block {
+            background: linear-gradient(135deg, #f8f4ed, #fff);
+            padding: 40px;
+            border-radius: 30px;
+            text-align: center;
+            border: 2px solid #2c3e4f;
+            margin-bottom: 40px;
+        }
+
+        body.dark-theme .address-block {
+            background: linear-gradient(135deg, #2a323d, #1e2630);
+            border-color: #b8860b;
+        }
+
+        .address-label {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 8px;
+            color: #d4af37;
+            margin-bottom: 15px;
+        }
+
+        .address {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .address-detail {
+            font-size: 1.2rem;
+            color: #7f8c8d;
+        }
+
+        /* ГОСТИ (РЫБА) */
+        .guests-section {
+            margin: 50px 0;
+        }
+
+        .section-title {
+            font-family: 'Unbounded', cursive;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #d4af37;
+        }
+
+        .guests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .guest-card {
+            background: #f8f4ed;
+            padding: 15px 25px;
+            border-radius: 60px 20px 60px 20px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            text-align: center;
+            border: 2px solid #2c3e4f;
+            transition: 0.3s;
+            box-shadow: 5px 5px 0 #d4af37;
+        }
+
+        body.dark-theme .guest-card {
+            background: #2e3a47;
+            border-color: #b8860b;
+            color: #e5e9f0;
+            box-shadow: 5px 5px 0 #b8860b;
+        }
+
+        .guest-card:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 8px 8px 0 #b8860b;
+        }
+
+        /* ОПИСАНИЕ (РЫБА) */
+        .description {
+            background: #f8f4ed;
+            padding: 40px;
+            border-radius: 40px 20px 40px 20px;
+            margin: 40px 0;
+            border: 2px solid #2c3e4f;
+            box-shadow: inset 0 0 30px rgba(0,0,0,0.03);
+        }
+
+        body.dark-theme .description {
+            background: #2e3a47;
+            border-color: #b8860b;
+        }
+
+        .description p {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        /* НОВАЯ ФУНКЦИЯ — ГЕНЕРАТОР ТОСТОВ (БЕЗ БД) */
+        .toast-section {
+            background: #d4af37;
+            padding: 40px;
+            border-radius: 40px 20px 40px 20px;
+            margin: 50px 0;
+            border: 3px solid #2c3e4f;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body.dark-theme .toast-section {
+            background: #b8860b;
+        }
+
+        .toast-section::before {
+            content: '🍷';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            font-size: 8rem;
+            opacity: 0.1;
+            transform: rotate(-15deg);
+        }
+
+        .toast-title {
+            font-family: 'Unbounded', cursive;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #2c3e4f;
+        }
+
+        .toast-display {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 30px;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin: 30px 0;
+            border: 3px solid #2c3e4f;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Unbounded', cursive;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.05);
+        }
+
+        body.dark-theme .toast-display {
+            background: #2e3a47;
+            color: #e5e9f0;
+            border-color: #b8860b;
+        }
+
+        .toast-button {
+            background: #2c3e4f;
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 3px solid #2c3e4f;
+            box-shadow: 8px 8px 0 #1a1e24;
+        }
+
+        body.dark-theme .toast-button {
+            background: #e5e9f0;
+            color: #2c3e4f;
+            box-shadow: 8px 8px 0 #0f1217;
+        }
+
+        .toast-button:hover {
+            transform: translate(-5px, -5px);
+            box-shadow: 12px 12px 0 #1a1e24;
+        }
+
+        /* МЕССЕНДЖЕРЫ */
+        .contacts {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 50px 0;
+        }
+
+        .contact-btn {
+            background: #ffffff;
+            border: 3px solid #2c3e4f;
+            color: #2c3e4f;
+            padding: 18px 40px;
+            border-radius: 60px 20px 60px 20px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 200px;
+            justify-content: center;
+            box-shadow: 8px 8px 0 #d4af37;
+        }
+
+        body.dark-theme .contact-btn {
+            background: #2e3a47;
+            border-color: #b8860b;
+            color: #e5e9f0;
+            box-shadow: 8px 8px 0 #b8860b;
+        }
+
+        .contact-btn:hover {
+            transform: translate(-5px, -5px);
+            box-shadow: 12px 12px 0 #b8860b;
+        }
+
+        .contact-btn.telegram:hover { background: #27A7E7; color: white; }
+        .contact-btn.whatsapp:hover { background: #25D366; color: white; }
+        .contact-btn.max:hover { background: #7B68EE; color: white; }
+
+        /* ПОДВАЛ */
+        .footer {
+            text-align: center;
+            padding: 40px 0 0;
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            border-top: 2px solid #d4af37;
+            margin-top: 60px;
+        }
+
+        /* АДАПТАЦИЯ */
+        @media (max-width: 768px) {
+            .title { font-size: 3.5rem; }
+            .date { font-size: 2.8rem; }
+            .time { font-size: 1.5rem; }
+            .address { font-size: 1.5rem; }
+            .toast-display { font-size: 1.4rem; }
+            .card { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="theme-toggle" onclick="document.body.classList.toggle('dark-theme')">🌓</div>
+
+    <div class="container">
+
+        <!-- ШАПКА -->
+        <div class="card">
+            <div class="corner"></div>
+            <div class="hero">
+                <div class="title"><span>НОВО</span>СЕЛЬЕ</div>
+                <div class="subtitle">ТЁПЛАЯ ВЕЧЕРИНКА</div>
+            </div>
+        </div>
+
+        <!-- ДАТА И ВРЕМЯ (РЫБА) -->
+        <div class="card">
+            <div class="date-section">
+                <div class="date">22.02.2026</div>
+                <div class="time">16:00 · ЯКУТСК</div>
+            </div>
+        </div>
+
+        <!-- АДРЕС (РЫБА) -->
+        <div class="card">
+            <div class="address-block">
+                <div class="address-label">МЫ ТУТ</div>
+                <div class="address">ул. Новая Дом 15</div>
+                <div class="address-detail">квартира 42 · домофон 42</div>
+                <div style="margin-top: 20px; font-size: 1rem;">📍 вход со двора, ориентир — арка с граффити</div>
+            </div>
+        </div>
+
+        <!-- ОПИСАНИЕ (РЫБА) -->
+        <div class="card">
+            <div class="description">
+                <p>
+                    🏠 Дорогие друзья! Приглашаем вас разделить с нами радость этого дня — мы наконец-то обустроились и готовы открыть двери для самых близких.
+                </p>
+                <p>
+                    Будем есть, пить, смеяться и создавать новые воспоминания. С нас — уют и вкусная еда, с вас — хорошее настроение.
+                </p>
+                <p>
+                    P.S. Тапочки не обязательны, но будут 😊
+                </p>
+            </div>
+        </div>
+
+        <!-- НОВАЯ ФУНКЦИЯ — ГЕНЕРАТОР ТОСТОВ (БЕЗ БД) -->
+        <div class="card">
+            <div class="toast-section">
+                <div class="toast-title">🍷 ТОСТ ГЕНЕРАТОР</div>
+                <div class="toast-display" id="toastDisplay">
+                    Нажми на кнопку — получи тост
+                </div>
+                <button class="toast-button" onclick="generateToast()">
+                    ✨ СЛУЧАЙНЫЙ ТОСТ
+                </button>
+            </div>
+        </div>
+
+        <!-- ГОСТИ (РЫБА) -->
+        <div class="card">
+            <div class="guests-section">
+                <div class="section-title">
+                    <span>🥂</span> ГОСТИ <span>🥂</span>
+                </div>
+                <div class="guests-grid">
+                    <div class="guest-card">Екатерина</div>
+                    <div class="guest-card">Дмитрий</div>
+                    <div class="guest-card">Ольга</div>
+                    <div class="guest-card">Сергей</div>
+                    <div class="guest-card">Анна</div>
+                    <div class="guest-card">Михаил</div>
+                    <div class="guest-card">Татьяна</div>
+                    <div class="guest-card">Игорь</div>
+                    <div class="guest-card">Наталья</div>
+                    <div class="guest-card">Алексей</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- КОНТАКТЫ -->
+        <div class="card">
+            <h2 class="section-title" style="justify-content: center;">📲 ПОДТВЕРДИ</h2>
+            <div class="contacts">
+                <a href="#" class="contact-btn telegram" target="_blank">✈️ Telegram</a>
+                <a href="#" class="contact-btn whatsapp" target="_blank">📱 WhatsApp</a>
+                <a href="#" class="contact-btn max" target="_blank">💬 MAX</a>
+            </div>
+            <p style="text-align: center; margin-top: 20px; color: #7f8c8d;">Контактное лицо: +7 999 XXX-XX-XX</p>
+        </div>
+
+        <!-- ПОДВАЛ -->
+        <div class="footer">
+            #НОВОСЕЛЬЕ2026 · ЖДЁМ
+        </div>
+
+    </div>
+
+    <script>
+        // МАССИВ ТОСТОВ (БЕЗ БАЗЫ ДАННЫХ)
+        const toasts = [
+            "За новый дом! Пусть стены будут тёплыми, а соседи — тихими!",
+            "Чтобы в доме всегда пахло пирогами, а в кошельке шуршало!",
+            "За уют, который мы создаём вместе!",
+            "Пусть каждый уголок этого дома будет наполнен счастьем!",
+            "За новых друзей и старых, которые стали как родные!",
+            "Чтобы гости не кончались, а еда не переводилась!",
+            "За хозяйку этого дома — пусть её руки знают только радость!",
+            "За хозяина — чтобы всегда возвращался с хорошими вестями!",
+            "Пусть в этом доме звучит только смех и звон бокалов!",
+            "За то, чтобы каждый день был поводом для праздника!"
+        ];
+
+        function generateToast() {
+            const randomIndex = Math.floor(Math.random() * toasts.length);
+            document.getElementById('toastDisplay').textContent = toasts[randomIndex];
+        }
+    </script>
+
+</body>
+</html>
